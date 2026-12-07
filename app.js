@@ -1,3 +1,8 @@
+import decypherRouter from "./routes/decypher.js";
+import idRouter from "./routes/id.js";
+import size2jsonRouter from "./routes/size2json.js";
+import { login } from "./config.js";
+
 export default function appSrc(
   express,
   bodyParser,
@@ -10,7 +15,6 @@ export default function appSrc(
   puppeteer,
 ) {
   const app = express();
-  const login = "aleldm";
 
   app.use((req, res, next) => {
     res.set({
@@ -21,7 +25,7 @@ export default function appSrc(
       "Cache-Control": "no-store",
     });
 
-    if (!req.path.endsWith("/")) {
+    if (!req.path.endsWith("/") && req.path !== "/decypher") {
       const queryIndex = req.originalUrl.indexOf("?");
       const query = queryIndex === -1 ? "" : req.originalUrl.slice(queryIndex);
       return res.redirect(308, req.path.replace(/^\/+/, "/") + "/" + query);
@@ -37,6 +41,10 @@ export default function appSrc(
   app.get("/login/", (req, res) => {
     res.type("text/plain").send(login);
   });
+
+  app.use("/decypher", decypherRouter);
+  app.use("/id", idRouter);
+  app.use("/size2json", size2jsonRouter);
 
   app.get("/test/", async (req, res) => {
     let url;

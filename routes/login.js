@@ -1,14 +1,15 @@
 import { Router } from "express";
+import { login } from "../config.js";
 
 const router = Router();
 
 router.get("/", (req, res) => {
   res.set({
-    "X-Author": "aleldm",
+    "Content-Type": "text/plain; charset=UTF-8",
     "Access-Control-Allow-Origin": "*",
   });
 
-  res.type("text/plain").send("aleldm");
+  res.send(login);
 });
 
 export default router;
